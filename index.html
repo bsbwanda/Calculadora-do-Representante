@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestão de Custos - MEI Artesanato</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS para Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fa-solid fa-hand-sparkles"></i> Gestão de Custos - MEI Artesanato</h1>
+    <img src="https://cdn-icons-png.flaticon.com/512/3076/3076403.png" alt="Artesanato" width="120" style="display:block;margin:auto;">
+
+    <h2><i class="fa-solid fa-box"></i> Materiais</h2>
+    <input type="text" id="material" placeholder="Nome do material">
+    <input type="number" id="quantidade" placeholder="Quantidade">
+    <input type="number" id="precoUnitario" placeholder="Preço unitário (R$)" step="0.01">
+    <button onclick="adicionarMaterial()">Adicionar Material</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>Qtd</th>
+          <th>Preço Unitário</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="listaMateriais"></tbody>
+    </table>
+
+    <h2><i class="fa-solid fa-clock"></i> Mão de Obra</h2>
+    <input type="number" id="horas" placeholder="Horas trabalhadas">
+    <input type="number" id="valorHora" placeholder="Valor da hora (R$)" step="0.01">
+
+    <h2><i class="fa-solid fa-truck"></i> Custos Extras</h2>
+    <input type="number" id="extras" placeholder="Custos adicionais (R$)" step="0.01">
+
+    <h2><i class="fa-solid fa-dollar-sign"></i> Margem de Lucro</h2>
+    <input type="number" id="lucro" placeholder="Margem (%)">
+
+    <button onclick="calcular()">Calcular Custo e Preço</button>
+    <button onclick="exportarExcel()">Exportar para Excel</button>
+
+    <div class="resultado" id="resultado"></div>
+
+    <h2><i class="fa-solid fa-chart-pie"></i> Distribuição dos Custos</h2>
+    <canvas id="grafico"></canvas>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
